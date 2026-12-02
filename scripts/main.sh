@@ -22,7 +22,13 @@ mysql_cmd() {
   mysql -u root -p"${DB_PWD}" -e "$1" 2>/dev/null || mysql -e "$1"
 }
 
-# ---------- 1. 部署项目文件 ----------
+# ---------- 1. 下载并部署项目文件 ----------
+step "下载项目包"
+PACKAGE_URL="https://raw.githubusercontent.com/warer-only/deploy-scripts/refs/heads/main/app.zip"
+wget -nv --timeout=60 --tries=3 "${PACKAGE_URL}" -O /tmp/app.zip
+file /tmp/app.zip | grep -q 'Zip archive' || { log "下载失败或非ZIP格式"; exit 1; }
+log "项目包下载成功"
+
 step "部署项目文件"
 mkdir -p "${REMOTE_DIR}"
 rm -rf "${REMOTE_DIR}/src" "${REMOTE_DIR}/ecosystem.config.js" "${REMOTE_DIR}/package.json" 2>/dev/null || true
