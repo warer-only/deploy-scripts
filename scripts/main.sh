@@ -53,6 +53,8 @@ GRANT PROCESS ON *.* TO '${DB_USER}'@'localhost'; FLUSH PRIVILEGES;"
 step "导入数据库"
 cd "${REMOTE_DIR}"
 if [ -f production_database.sql ]; then
+  # 去掉 SQL 中的 CREATE DATABASE / USE / DROP DATABASE，确保导入目标库
+  sed -i '/^CREATE DATABASE /d; /^USE `/d; /^\/\*!40000 DROP DATABASE/d; /^-- Current Database/d' production_database.sql
   mysql -u root -p"${DB_PWD}" "${DB_NAME}" < production_database.sql 2>/dev/null || mysql "${DB_NAME}" < production_database.sql
   mysql_cmd "GRANT ALL PRIVILEGES ON ${DB_NAME}.* TO '${DB_USER}'@'localhost'; GRANT PROCESS ON *.* TO '${DB_USER}'@'localhost'; FLUSH PRIVILEGES;"
   TBL=$(mysql -u root -p"${DB_PWD}" -se "SELECT COUNT(*) FROM information_schema.tables WHERE table_schema='${DB_NAME}'" 2>/dev/null)
