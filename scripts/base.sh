@@ -4,18 +4,17 @@
 # 安装 Node.js / MySQL / Redis / Nginx / PM2
 # 用法: bash base.sh <DB_PASSWORD>
 # ============================================
-set -e
-
 DB_PWD="${1:-Hell0@MaiDong}"
 
 log() { echo "[$(date '+%H:%M:%S')] $1"; }
 step() { log "===== $1 ====="; }
+die() { log "错误: $1"; exit 1; }
 
 export DEBIAN_FRONTEND=noninteractive
 
 # ---------- 1. 系统更新 ----------
 step "更新系统软件包"
-apt-get update -y
+apt-get update -y || log "部分源更新失败，继续..."
 
 # ---------- 2. 基础工具 ----------
 step "安装基础工具"
@@ -23,11 +22,11 @@ apt-get install -y curl wget git unzip nano vim net-tools \
   software-properties-common build-essential apt-transport-https \
   ca-certificates gnupg lsb-release
 
-# ---------- 3. Node.js 18 ----------
-step "安装 Node.js 18"
-if ! node --version 2>/dev/null | grep -q '^v18'; then
-  curl -fsSL https://deb.nodesource.com/setup_18.x | bash -
-  apt-get install -y nodejs
+# ---------- 3. Node.js 20 ----------
+step "安装 Node.js 20"
+if ! node --version 2>/dev/null | grep -q '^v20'; then
+  curl -fsSL https://deb.nodesource.com/setup_20.x | bash - || die "NodeSource 安装失败"
+  apt-get install -y nodejs || die "Node.js 安装失败"
 fi
 log "Node.js $(node --version)"
 
