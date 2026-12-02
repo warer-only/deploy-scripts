@@ -22,8 +22,8 @@ mysql_cmd() {
 
 # ---------- 1. 下载并部署项目文件 ----------
 step "下载项目包"
-PACKAGE_URL="https://raw.githubusercontent.com/warer-only/deploy-scripts/refs/heads/main/app.zip"
-wget -nv --timeout=60 --tries=3 "${PACKAGE_URL}" -O /tmp/app.zip
+PACKAGE_URL="https://github.com/warer-only/deploy-scripts/raw/main/app.zip"
+wget -nv --timeout=60 --tries=3 --no-cache "${PACKAGE_URL}" -O /tmp/app.zip
 file /tmp/app.zip | grep -q 'Zip archive' || { log "下载失败或非ZIP格式"; exit 1; }
 log "项目包下载成功"
 
