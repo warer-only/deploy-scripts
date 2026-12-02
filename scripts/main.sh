@@ -6,8 +6,6 @@
 #   DB_PASSWORD - 数据库密码
 #   ENV_B64     - .env 文件内容的 base64 编码
 # ============================================
-set -e
-
 DB_PWD="${1:-Hell0@MaiDong}"
 ENV_B64="$2"
 
